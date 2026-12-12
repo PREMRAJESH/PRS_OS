@@ -266,16 +266,22 @@ export function TerminalWindow() {
 
       /* ── certifications ── */
       case 'certifications':
-        openWindow('certifications')
+        openWindow('trophy-cabinet')
         out([
           '',
           '  1. Diploma Completion Certificate',
           '  2. BrainyBeam Web Development Internship Certificate',
           '  3. Additional online credentials (Web, AI, ML, Cloud)',
           '',
-          '  Opening Certifications screen...',
+          '  Opening Credentials...',
           '',
         ])
+        return
+
+      /* ── cabinet ── */
+      case 'cabinet':
+        openWindow('trophy-cabinet')
+        out(['', '  Opening Trophy Cabinet...', ''])
         return
 
       /* ── github ── */

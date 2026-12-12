@@ -93,14 +93,14 @@ export function AboutWindow() {
           transition={{ duration: 0.5, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
           className="py-8 border-b border-hairline"
         >
-          <p className="text-[13.5px] leading-[1.85] text-muted-foreground/85">
-            I&apos;m a Computer Engineering student at Government Engineering College, Dahod,
+          <p className="text-[14px] leading-[1.6] text-muted-foreground/85">
+            I'm a Computer Engineering student at Government Engineering College, Dahod,
             interested in artificial intelligence, machine learning, cloud computing and full
             stack development. I like building practical software that combines engineering
             fundamentals with real-world problem solving.
           </p>
-          <p className="mt-4 text-[13.5px] leading-[1.85] text-muted-foreground/70">
-            Most of my work starts with a question I can&apos;t answer quickly enough — how a
+          <p className="mt-4 text-[14px] leading-[1.6] text-muted-foreground/70">
+            Most of my work starts with a question I can't answer quickly enough — how a
             model makes a decision, how a schedule fits a real week, how a data structure
             changes step by step. I build tools to make those things visible.
           </p>
@@ -115,10 +115,10 @@ export function AboutWindow() {
         >
           {facts.map(fact => (
             <div key={fact.label}>
-              <div className="text-[9px] font-mono tracking-[0.13em] uppercase text-muted-foreground/40">
+              <div className="text-[11px] font-mono tracking-[0.13em] uppercase text-muted-foreground/40">
                 {fact.label}
               </div>
-              <div className="mt-1 text-[12px] text-foreground/75 leading-snug">{fact.value}</div>
+              <div className="mt-1 text-[13px] text-foreground/75 leading-snug">{fact.value}</div>
             </div>
           ))}
         </motion.section>
@@ -144,15 +144,15 @@ export function AboutWindow() {
                 <span className="font-mono text-[10px] text-muted-foreground/30 tabular">
                   {String(i + 1).padStart(2, '0')}
                 </span>
-                <h3 className="text-[12.5px] text-foreground/85">{interest.title}</h3>
-                <p className="col-start-2 sm:col-start-auto text-[12px] leading-relaxed text-muted-foreground/65">
+                <h3 className="text-[13.5px] text-foreground/85">{interest.title}</h3>
+                <p className="col-start-2 sm:col-start-auto text-[13px] leading-relaxed text-muted-foreground/65">
                   {interest.desc}
                 </p>
               </div>
             ))}
           </div>
 
-          <div className="mt-5 flex items-start gap-2.5 text-[11.5px] leading-relaxed text-muted-foreground/65">
+          <div className="mt-5 flex items-start gap-2.5 text-[12px] leading-relaxed text-muted-foreground/65">
             <span className="mt-[6px] w-1 h-1 rounded-full bg-primary/80 shrink-0" />
             <span>
               Currently exploring modern web applications built with React 19, Next.js 16 and

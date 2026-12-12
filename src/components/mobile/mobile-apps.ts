@@ -1,5 +1,4 @@
 import {
-  Award,
   Briefcase,
   Code2,
   FileText,
@@ -10,6 +9,7 @@ import {
   Mail,
   Settings,
   Sparkles,
+  Trophy,
   User,
   type LucideIcon,
 } from 'lucide-react'
@@ -21,6 +21,7 @@ export type MobileAppId =
   | 'experience'
   | 'education'
   | 'certifications'
+  | 'trophy-cabinet'
   | 'contact'
   | 'resume'
   | 'github'
@@ -81,12 +82,12 @@ export const MOBILE_APPS: MobileApp[] = [
     tone: 'ember',
   },
   {
-    id: 'certifications',
-    name: 'Certifications',
+    id: 'trophy-cabinet',
+    name: 'Credentials',
     short: 'Credentials',
-    description: 'Verified programmes and records',
-    icon: Award,
-    tone: 'sage',
+    description: 'Badges, programmes and records',
+    icon: Trophy,
+    tone: 'ember',
   },
   {
     id: 'contact',
@@ -183,7 +184,8 @@ export const WINDOW_TO_APP: Partial<Record<string, MobileAppId>> = {
   skills: 'skills',
   experience: 'experience',
   education: 'education',
-  certifications: 'certifications',
+  certifications: 'trophy-cabinet',
+  'trophy-cabinet': 'trophy-cabinet',
   'quick-links': 'contact',
   resume: 'resume',
   github: 'github',

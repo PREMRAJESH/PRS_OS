@@ -83,7 +83,8 @@ export const appMap: Record<string, WindowType> = {
   codeviz: 'projects',
   education: 'education',
   experience: 'experience',
-  certifications: 'certifications',
+  certifications: 'trophy-cabinet',
+  cabinet: 'trophy-cabinet',
 }
 
 /* ─── All known commands (for autocomplete) ──────────── */
@@ -92,5 +93,5 @@ export const allCommands = [
   'help', 'about', 'projects', 'skills', 'resume', 'contact',
   'clear', 'open', 'launch', 'whoami', 'date', 'neofetch',
   'echo', 'pwd', 'ls', 'cd', 'cat', 'tree', 'history', 'theme',
-  'education', 'experience', 'github', 'certifications',
+  'education', 'experience', 'github', 'certifications', 'cabinet',
 ]

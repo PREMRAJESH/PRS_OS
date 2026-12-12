@@ -73,17 +73,17 @@ export function CertificationsWindow() {
               className="group p-4 rounded-lg border border-hairline bg-foreground/[0.015] hover:bg-foreground/[0.03] hover:border-hairline-strong transition-colors flex flex-col"
             >
               <div className="flex items-start justify-between gap-3">
-                <h3 className="text-[12.5px] leading-snug text-foreground/90">{cert.title}</h3>
+                <h3 className="text-[13.5px] leading-snug text-foreground/90">{cert.title}</h3>
                 {cert.date && (
-                  <span className="shrink-0 text-[8.5px] font-mono text-muted-foreground/40 pt-0.5">
+                  <span className="shrink-0 text-[10px] font-mono text-muted-foreground/40 pt-0.5">
                     {cert.date}
                   </span>
                 )}
               </div>
 
-              <p className="mt-1 text-[10px] font-mono text-muted-foreground/55">{cert.issuer}</p>
+              <p className="mt-1 text-[11px] font-mono text-muted-foreground/55">{cert.issuer}</p>
 
-              <p className="mt-2.5 text-[11px] leading-relaxed text-muted-foreground/65 flex-1">
+              <p className="mt-2.5 text-[13px] leading-relaxed text-muted-foreground/65 flex-1">
                 {cert.description}
               </p>
 

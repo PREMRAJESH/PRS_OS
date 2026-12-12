@@ -42,7 +42,7 @@ export function TopBar() {
       initial={{ y: -12, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-      className="relative h-12 flex items-center justify-between px-4 bg-background/70 backdrop-blur-xl z-50 shrink-0 shadow-[inset_0_-1px_0_var(--hairline)]"
+      className="relative h-12 flex items-center justify-between px-4 bg-background/70 backdrop-blur-sm z-50 shrink-0 shadow-[inset_0_-1px_0_var(--hairline)]"
     >
       {/* Left — identity */}
       <div className="flex items-center gap-4">
@@ -105,3 +105,4 @@ export function TopBar() {
     </motion.header>
   )
 }
+

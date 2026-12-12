@@ -137,18 +137,18 @@ export function TimelineWindow() {
               <div className="min-w-0">
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <h3 className="text-[12.5px] leading-snug text-foreground/85 group-hover:text-foreground transition-colors timeline-entry-title">
+                    <h3 className="text-[13.5px] leading-snug text-foreground/85 group-hover:text-foreground transition-colors timeline-entry-title">
                       {milestone.title}
                     </h3>
                     <p className="mt-0.5 text-[10.5px] text-muted-foreground/55">{milestone.place}</p>
                   </div>
-                  <span className={`shrink-0 text-[8.5px] font-mono tracking-[0.08em] uppercase px-1.5 py-0.5 rounded border timeline-entry-desc ${kindStyles[milestone.kind]}`}>
+                  <span className={`shrink-0 text-[10px] font-mono tracking-[0.08em] uppercase px-1.5 py-0.5 rounded border timeline-entry-desc ${kindStyles[milestone.kind]}`}>
                     {milestone.kind}
                   </span>
                 </div>
 
                 {milestone.description && (
-                  <p className="mt-2 text-[11px] leading-relaxed text-muted-foreground/65 max-w-lg timeline-entry-desc">
+                  <p className="mt-2 text-[12px] leading-relaxed text-muted-foreground/65 max-w-lg timeline-entry-desc">
                     {milestone.description}
                   </p>
                 )}

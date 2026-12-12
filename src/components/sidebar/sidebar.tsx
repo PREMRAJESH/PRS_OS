@@ -9,7 +9,7 @@ import {
   Code,
   Briefcase,
   GraduationCap,
-  Award,
+  Trophy,
   Mail,
   PanelLeftClose,
   PanelLeftOpen,
@@ -31,7 +31,7 @@ const primaryItems: SidebarItem[] = [
 
 const secondaryItems: SidebarItem[] = [
   { type: 'education', icon: GraduationCap, label: 'Education' },
-  { type: 'certifications', icon: Award, label: 'Certifications' },
+  { type: 'trophy-cabinet', icon: Trophy, label: 'Credentials' },
   { type: 'quick-links', icon: Mail, label: 'Contact' },
 ]
 

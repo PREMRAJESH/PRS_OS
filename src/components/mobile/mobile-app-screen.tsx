@@ -3,7 +3,7 @@
 import { motion } from 'framer-motion'
 import { ChevronLeft } from 'lucide-react'
 import { AboutWindow } from '@/components/windows/about-window'
-import { CertificationsWindow } from '@/components/windows/certifications-window'
+import { TrophyCabinetWindow } from '@/components/windows/trophy-cabinet-window'
 import { EducationWindow } from '@/components/windows/education-window'
 import { ExperienceWindow } from '@/components/windows/experience-window'
 import { QuickLinksWindow } from '@/components/windows/quick-links-window'
@@ -71,8 +71,8 @@ function AppContent({ app }: { app: MobileAppId }) {
       return <ExperienceWindow />
     case 'education':
       return <EducationWindow />
-    case 'certifications':
-      return <CertificationsWindow />
+    case 'trophy-cabinet':
+      return <TrophyCabinetWindow />
     case 'contact':
       return <QuickLinksWindow />
     case 'resume':

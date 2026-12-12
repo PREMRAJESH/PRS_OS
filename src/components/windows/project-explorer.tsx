@@ -44,7 +44,7 @@ function renderMarkdown(text: string) {
   if (!text) return null
   const lines = text.split('\n')
   return (
-    <div className="space-y-3 font-sans text-[12.5px] leading-relaxed text-muted-foreground/80">
+    <div className="space-y-3 font-sans text-[13px] leading-relaxed text-muted-foreground/80">
       {lines.map((line, i) => {
         const trimmed = line.trim()
         if (!trimmed) return <div key={i} className="h-2" />
@@ -264,7 +264,7 @@ export function ProjectExplorer() {
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-hairline pb-5">
                 <div>
                   <div className="flex items-center gap-3 mb-1">
-                    <h1 className="font-display text-[1.8rem] leading-none tracking-[-0.02em] text-foreground">{currentProject.name}</h1>
+                    <h1 className="font-display text-[2rem] leading-none tracking-[-0.02em] text-foreground">{currentProject.name}</h1>
                     <span className={`text-[9px] px-2 py-0.5 rounded-full border font-medium uppercase tracking-wider ${statusColors[currentProject.status]}`}>
                       {currentProject.status}
                     </span>

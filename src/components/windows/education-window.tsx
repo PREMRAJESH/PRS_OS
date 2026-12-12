@@ -67,18 +67,18 @@ export function EducationWindow() {
             </div>
 
             <div className="min-w-0">
-              <h3 className="text-[15px] leading-snug text-foreground/90">{edu.degree}</h3>
+              <h3 className="text-[16px] leading-snug text-foreground/90">{edu.degree}</h3>
               <p className="mt-1 text-[11.5px] text-muted-foreground/60">{edu.institution}</p>
 
               <div className="mt-3">
-                <span className="text-[9px] font-mono tracking-[0.12em] uppercase text-muted-foreground/35">
+                <span className="text-[11px] font-mono tracking-[0.12em] uppercase text-muted-foreground/35">
                   Areas of study
                 </span>
                 <div className="flex flex-wrap gap-1.5 mt-1.5">
                   {edu.areas.map(area => (
                     <span
                       key={area}
-                      className="px-2 py-0.5 rounded border border-hairline bg-foreground/[0.02] text-[10.5px] text-muted-foreground/70 edu-exp-content"
+                      className="px-2 py-0.5 rounded border border-hairline bg-foreground/[0.02] text-[12px] text-muted-foreground/70 edu-exp-content"
                     >
                       {area}
                     </span>

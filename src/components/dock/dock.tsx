@@ -18,6 +18,7 @@ import {
   GraduationCap,
   Briefcase,
   Award,
+  Trophy,
   BookOpen,
 } from 'lucide-react'
 
@@ -35,6 +36,7 @@ const dockItems: DockApp[] = [
   { type: 'runtime', icon: Globe, label: 'Runtime' },
   { type: 'github', icon: Github, label: 'GitHub' },
   { type: 'skills', icon: Code, label: 'Skills' },
+  { type: 'trophy-cabinet', icon: Trophy, label: 'Credentials' },
 ]
 
 const WINDOW_ICONS: Record<WindowType, IconComponent> = {
@@ -52,6 +54,7 @@ const WINDOW_ICONS: Record<WindowType, IconComponent> = {
   education: GraduationCap,
   experience: Briefcase,
   certifications: Award,
+  'trophy-cabinet': Trophy,
 }
 
 export function Dock() {

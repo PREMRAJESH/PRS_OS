@@ -76,7 +76,7 @@ export function SkillsWindow() {
           <h2 className="font-display text-[2rem] leading-none tracking-[-0.02em]">
             What I build with
           </h2>
-          <span className="hidden sm:block text-[9.5px] font-mono text-muted-foreground/40 pb-0.5">
+          <span className="hidden sm:block text-[11px] font-mono text-muted-foreground/40 pb-0.5">
             {skillGroups.reduce((n, g) => n + g.skills.length, 0)} tools
           </span>
         </div>
@@ -97,8 +97,8 @@ export function SkillsWindow() {
             className="grid grid-cols-1 sm:grid-cols-[124px_1fr] gap-x-6 gap-y-2 py-4 border-b border-hairline last:border-b-0"
           >
             <div className="sm:pt-1">
-              <h3 className="text-[12px] text-foreground/85 leading-none">{group.category}</h3>
-              <p className="mt-1.5 text-[9px] font-mono tracking-[0.08em] uppercase text-muted-foreground/35">
+              <h3 className="text-[13px] text-foreground/85 leading-none">{group.category}</h3>
+              <p className="mt-1.5 text-[11px] font-mono tracking-[0.08em] uppercase text-muted-foreground/35">
                 {group.note}
               </p>
             </div>
@@ -107,11 +107,11 @@ export function SkillsWindow() {
               {group.skills.map(skill => (
                 <span
                   key={skill.name}
-                  className="inline-flex items-baseline gap-1.5 px-2 py-1 rounded border border-hairline bg-foreground/[0.02] text-[11px] text-foreground/75 hover:border-hairline-strong hover:bg-foreground/[0.04] transition-colors cursor-default"
+                  className="inline-flex items-baseline gap-1.5 px-2 py-1 rounded border border-hairline bg-foreground/[0.02] text-[12px] text-foreground/75 hover:border-hairline-strong hover:bg-foreground/[0.04] transition-colors cursor-default"
                 >
                   {skill.name}
                   {skill.version && (
-                    <span className="text-[8.5px] font-mono text-muted-foreground/40">
+                    <span className="text-[10px] font-mono text-muted-foreground/40">
                       {skill.version}
                     </span>
                   )}

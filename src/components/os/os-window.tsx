@@ -1,4 +1,4 @@
-import { useRef, useState, useEffect, type ReactNode, useCallback } from 'react'
+﻿import { useRef, useState, useEffect, type ReactNode, useCallback } from 'react'
 import { motion, useMotionValue, useSpring, useTransform, useVelocity } from 'framer-motion'
 import { useOSStore, type Window, type WindowType } from '@/store/os-store'
 import {
@@ -20,6 +20,7 @@ import {
   GraduationCap,
   Briefcase,
   Award,
+  Trophy,
 } from 'lucide-react'
 
 const WINDOW_ICONS: Record<WindowType, typeof FolderOpen> = {
@@ -37,9 +38,10 @@ const WINDOW_ICONS: Record<WindowType, typeof FolderOpen> = {
   education: GraduationCap,
   experience: Briefcase,
   certifications: Award,
+  'trophy-cabinet': Trophy,
 }
 
-/* ─── Constants ─── */
+/* â”€â”€â”€ Constants â”€â”€â”€ */
 const TITLE_BAR_H = 40
 const MIN_W = 320
 const MIN_H = 240
@@ -68,7 +70,7 @@ export function OSWindow({ window: win, children }: OSWindowProps) {
   const [isResizing, setIsResizing] = useState(false)
   const isActive = activeWindow === win.id
 
-  // ── Motion values: isolated from React render cycle ──
+  // â”€â”€ Motion values: isolated from React render cycle â”€â”€
   const x = useMotionValue(win.position.x)
   const y = useMotionValue(win.position.y)
   const w = useMotionValue(win.size.width)
@@ -89,9 +91,9 @@ export function OSWindow({ window: win, children }: OSWindowProps) {
     }
   }, [win.position.x, win.position.y, win.size.width, win.size.height, isDragging, isResizing, x, y, w, h])
 
-  // ── Viewport clamping & Snapping ──
+  // â”€â”€ Viewport clamping & Snapping â”€â”€
   // Window x/y are LOCAL to the desktop <main> (its offset parent), so the
-  // usable space spans [0..workArea.width] × [0..workArea.height].
+  // usable space spans [0..workArea.width] Ã— [0..workArea.height].
   const getClampedPos = useCallback((rawX: number, rawY: number): [number, number] => {
     const { width: areaW, height: areaH } = workArea
     const curW = w.get()
@@ -113,7 +115,7 @@ export function OSWindow({ window: win, children }: OSWindowProps) {
     return [cx, cy]
   }, [w, h, workArea])
 
-  // ── Drag handler ──
+  // â”€â”€ Drag handler â”€â”€
   const handleDragStart = useCallback((e: React.PointerEvent) => {
     if (win.isMaximized || isResizing || win.isMinimized) return
     e.preventDefault()
@@ -143,7 +145,7 @@ export function OSWindow({ window: win, children }: OSWindowProps) {
     window.addEventListener('pointerup', onUp)
   }, [win.isMaximized, win.isMinimized, win.id, isResizing, x, y, focusWindow, updateWindowPosition, getClampedPos])
 
-  // ── Resize handler ──
+  // â”€â”€ Resize handler â”€â”€
   const handleResizeStart = useCallback((e: React.PointerEvent, edges: string) => {
     if (win.isMinimized) return
     e.stopPropagation()
@@ -188,7 +190,7 @@ export function OSWindow({ window: win, children }: OSWindowProps) {
     window.addEventListener('pointerup', onUp)
   }, [win.id, win.isMinimized, w, h, x, y, focusWindow, updateWindowPosition, updateWindowSize])
 
-  // ── Animation Setup ──
+  // â”€â”€ Animation Setup â”€â”€
   const dockRect = win.dockRect
   // Dock rect is measured in screen coords; convert to <main>-local space so the
   // minimized window flies toward the actual dock icon.
@@ -237,7 +239,7 @@ export function OSWindow({ window: win, children }: OSWindowProps) {
       scale: 0.1,
       x: dockX - (win.size.width / 2),
       y: dockY - (win.size.height / 2),
-      filter: 'blur(10px) brightness(0.5)',
+      filter: 'blur(4px) brightness(0.7)',
       pointerEvents: 'none',
       transition: {
         type: 'spring',
@@ -302,7 +304,7 @@ export function OSWindow({ window: win, children }: OSWindowProps) {
         }
       `}
     >
-      {/* ── Title bar ── */}
+      {/* â”€â”€ Title bar â”€â”€ */}
       <div
         className={`
           relative h-10 flex items-center justify-between px-3 shrink-0
@@ -360,14 +362,14 @@ export function OSWindow({ window: win, children }: OSWindowProps) {
         </div>
       </div>
 
-      {/* ── Content ── */}
+      {/* â”€â”€ Content â”€â”€ */}
       <div className="flex-1 overflow-hidden bg-transparent relative">
         <div className={`w-full h-full ${win.isMinimized ? 'pointer-events-none' : ''}`}>
           {children}
         </div>
       </div>
 
-      {/* ── Resize handles (all edges + corners) ── */}
+      {/* â”€â”€ Resize handles (all edges + corners) â”€â”€ */}
       {!win.isMaximized && !win.isMinimized && (
         <>
           {/* Edges */}
@@ -388,4 +390,5 @@ export function OSWindow({ window: win, children }: OSWindowProps) {
     </motion.div>
   )
 }
+
 

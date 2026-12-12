@@ -15,6 +15,7 @@ export type WindowType =
   | 'education'
   | 'experience'
   | 'certifications'
+  | 'trophy-cabinet'
 
 export type WindowState = 'open' | 'focused' | 'minimized' | 'maximized' | 'hidden'
 
@@ -92,6 +93,7 @@ const defaultSizes: Record<WindowType, { width: number; height: number }> = {
   education: { width: 1000, height: 725 },
   experience: { width: 1000, height: 650 },
   certifications: { width: 1000, height: 750 },
+  'trophy-cabinet': { width: 900, height: 640 },
 }
 
 const defaultTitles: Record<WindowType, string> = {
@@ -109,6 +111,7 @@ const defaultTitles: Record<WindowType, string> = {
   education: 'Education',
   experience: 'Experience',
   certifications: 'Certifications',
+  'trophy-cabinet': 'Credentials',
 }
 
 let windowIdCounter = 0

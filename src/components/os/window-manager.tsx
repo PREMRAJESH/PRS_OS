@@ -16,7 +16,7 @@ import { RuntimeBrowser } from '../runtime/runtime-browser'
 import { QuickLinksWindow } from '../windows/quick-links-window'
 import { EducationWindow } from '../windows/education-window'
 import { ExperienceWindow } from '../windows/experience-window'
-import { CertificationsWindow } from '../windows/certifications-window'
+import { TrophyCabinetWindow } from '../windows/trophy-cabinet-window'
 
 export function WindowManager() {
   const { windows } = useOSStore()
@@ -60,8 +60,8 @@ function WindowContent({ type, initialQuery }: { type: string; initialQuery?: st
       return <EducationWindow />
     case 'experience':
       return <ExperienceWindow />
-    case 'certifications':
-      return <CertificationsWindow />
+    case 'trophy-cabinet':
+      return <TrophyCabinetWindow />
     default:
       return (
         <div className="flex items-center justify-center h-full text-muted-foreground">
