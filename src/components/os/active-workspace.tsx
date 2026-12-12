@@ -137,7 +137,7 @@ export function ActiveWorkspace() {
 
             <h1 className="font-display text-[clamp(3.6rem,8.5vw,6.75rem)] leading-[0.88] tracking-[-0.025em] text-foreground mt-6">
               Prem<br />
-              <span className="text-foreground/90">Rajesh</span>
+              <span className="text-foreground/90">Sargara</span>
             </h1>
 
             <p className="mt-6 max-w-xl text-[13.5px] leading-[1.75] text-muted-foreground/85">
@@ -204,7 +204,7 @@ export function ActiveWorkspace() {
                 <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#17130f]/80 via-[#17130f]/10 to-transparent" />
                 <div className="absolute bottom-3.5 left-4 right-4 flex items-end justify-between gap-3">
                   <div>
-                    <p className="font-display text-[19px] leading-none text-[#f4ede2]">Prem Rajesh</p>
+                    <p className="font-display text-[19px] leading-none text-[#f4ede2]">Prem Sargara</p>
                     <p className="mt-1 text-[9px] font-mono tracking-[0.13em] uppercase text-[#e9dfd0]/60">
                       Portfolio, 2026
                     </p>
