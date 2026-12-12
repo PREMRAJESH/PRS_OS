@@ -6,6 +6,7 @@ import { ArrowUpRight, Check } from 'lucide-react'
 interface CoreCertificate {
   title: string
   issuer: string
+  issuerBadge: string
   date?: string
   description: string
   pdf?: string
@@ -15,6 +16,7 @@ const coreCertificates: CoreCertificate[] = [
   {
     title: '100xDevs Cohort 3',
     issuer: '100xDevs',
+    issuerBadge: '100x',
     date: 'Aug 2024',
     description:
       'Web development, DevOps and blockchain cohort covering application architecture, deployment and on-chain fundamentals.',
@@ -23,12 +25,14 @@ const coreCertificates: CoreCertificate[] = [
   {
     title: 'Diploma completion',
     issuer: 'Government Polytechnic, Dahod',
+    issuerBadge: 'GPD',
     description:
       'Completed the Computer Software Engineering diploma with a CPI of 8.33.',
   },
   {
     title: 'AI Automation & Intelligent Solutions',
     issuer: 'CSRBOX × IBM SkillsBuild × AICTE',
+    issuerBadge: 'IBM',
     date: '2026 — present',
     description:
       'AICTE certified programme covering agentic AI, workflow automation, the IBM SkillsBuild path and supervised projects.',
@@ -36,6 +40,7 @@ const coreCertificates: CoreCertificate[] = [
   {
     title: 'Web development internship',
     issuer: 'BrainyBeam Technologies',
+    issuerBadge: 'BB',
     date: 'Sep 2022',
     description:
       'Front-end development, website delivery and practical exposure to production web technologies.',
@@ -73,22 +78,28 @@ export function CertificationsWindow() {
               className="group p-4 rounded-lg border border-hairline bg-foreground/[0.015] hover:bg-foreground/[0.03] hover:border-hairline-strong transition-colors flex flex-col"
             >
               <div className="flex items-start justify-between gap-3">
-                <h3 className="text-[13.5px] leading-snug text-foreground/90">{cert.title}</h3>
+                <div className="flex items-start gap-3">
+                  <div className="w-9 h-9 rounded-lg border border-hairline-strong bg-surface/80 flex items-center justify-center shrink-0 font-mono text-[11px] font-semibold text-primary">
+                    {cert.issuerBadge}
+                  </div>
+                  <div>
+                    <h3 className="text-[14px] font-medium leading-snug text-foreground/95">{cert.title}</h3>
+                    <p className="mt-0.5 text-[12px] font-mono text-muted-foreground/65">{cert.issuer}</p>
+                  </div>
+                </div>
                 {cert.date && (
-                  <span className="shrink-0 text-[10px] font-mono text-muted-foreground/40 pt-0.5">
+                  <span className="shrink-0 text-[11.5px] font-mono text-muted-foreground/50 pt-0.5">
                     {cert.date}
                   </span>
                 )}
               </div>
-
-              <p className="mt-1 text-[11px] font-mono text-muted-foreground/55">{cert.issuer}</p>
 
               <p className="mt-2.5 text-[13px] leading-relaxed text-muted-foreground/65 flex-1">
                 {cert.description}
               </p>
 
               <div className="mt-3.5 pt-2.5 border-t border-hairline flex items-center justify-between gap-3">
-                <span className="flex items-center gap-1.5 text-[9px] font-mono tracking-[0.06em] uppercase text-accent/90">
+                <span className="flex items-center gap-1.5 text-[11px] font-mono tracking-[0.06em] uppercase text-accent/90">
                   <Check className="w-2.5 h-2.5" strokeWidth={2.5} />
                   Verified
                 </span>

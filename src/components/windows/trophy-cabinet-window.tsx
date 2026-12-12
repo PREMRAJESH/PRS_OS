@@ -200,14 +200,19 @@ function FramedRecord({
       <Spotlight />
 
       <span
-        className={`relative block w-[78%] max-w-[86px] origin-bottom transition-transform duration-300 ease-out group-hover:-translate-y-1 group-hover:rotate-0 group-focus-visible:-translate-y-1 ${FRAME_TILT[index % FRAME_TILT.length]}`}
+        className={`relative block w-[88%] max-w-[112px] origin-bottom transition-transform duration-300 ease-out group-hover:-translate-y-1.5 group-hover:rotate-0 group-focus-visible:-translate-y-1.5 ${FRAME_TILT[index % FRAME_TILT.length]}`}
       >
-        <span className="block border-[3px] border-[#6b4a2b] bg-[linear-gradient(180deg,#f6ecd8,#e4d3b4)] p-[3px] shadow-[0_4px_7px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.7)]">
-          <span className="flex aspect-[3/4] flex-col items-center justify-center gap-1 border border-[#bda887]/70 px-1">
-            <span aria-hidden="true" className="h-4 w-4 rounded-full border border-[#8a7455]/50 bg-[#8a7455]/10" />
-            <span aria-hidden="true" className="h-px w-5 bg-[#8a7455]/40" />
-            <span aria-hidden="true" className="h-px w-4 bg-[#8a7455]/30" />
-            <span aria-hidden="true" className="h-px w-5 bg-[#8a7455]/25" />
+        <span className="block rounded-[3px] border-[2px] border-[#8b6b46]/80 bg-[linear-gradient(160deg,#fbf6ec,#eadcc3)] p-[4px] shadow-[0_6px_14px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.85)]">
+          <span className="flex aspect-[3/4] flex-col items-center justify-between border border-[#bfa882]/80 px-1.5 py-2 text-center">
+            <span className="flex h-5 w-5 items-center justify-center rounded-full border border-[#8a683c]/50 bg-[#8a683c]/15 font-mono text-[8px] font-bold text-[#5c4221]">
+              {initials(item.issuer)}
+            </span>
+            <span className="line-clamp-3 text-[8.5px] font-semibold leading-[1.15] text-[#2b2116]">
+              {item.title}
+            </span>
+            <span className="w-full truncate border-t border-[#bfa882]/60 pt-1 font-mono text-[7px] uppercase tracking-wider text-[#6e5638]">
+              {item.issuer.split('×')[0].trim()}
+            </span>
           </span>
         </span>
 

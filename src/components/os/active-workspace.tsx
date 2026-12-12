@@ -2,6 +2,7 @@
 
 import { motion, type Variants } from 'framer-motion'
 import { useOSStore } from '@/store/os-store'
+import { projectsData } from '@/data/projects'
 import {
   ArrowUpRight,
   ArrowRight,
@@ -31,46 +32,46 @@ const stagger: Variants = {
 
 const selectedWork = [
   {
-    id: 'neuroscan',
+    id: 'yojanasaathi',
     index: '01',
+    title: 'YojanaSaathi',
+    discipline: 'Full stack / AI',
+    desc: 'Citizen-first government scheme discovery and OCR-assisted document workflow platform.',
+    metric: 'FastAPI · Next.js · Supabase',
+    tags: ['Next.js', 'FastAPI', 'TypeScript'],
+  },
+  {
+    id: 'fairlens',
+    index: '02',
+    title: 'FairLens',
+    discipline: 'AI Agents / ML',
+    desc: 'Multi-agent bias & fairness auditing system built with Google ADK, Gemini 2.5 Flash, and SSE streaming.',
+    metric: 'Google ADK · Gemini 2.5',
+    tags: ['Google ADK', 'Python', 'React'],
+  },
+  {
+    id: 'software-mri',
+    index: '03',
+    title: 'Software MRI',
+    discipline: 'Developer tooling',
+    desc: 'Interactive 3D codebase dependency & architecture visualizer powered by Three.js and madge.',
+    metric: '3D Dependency Graph',
+    tags: ['Three.js', 'React', 'TypeScript'],
+  },
+  {
+    id: 'neuroscan',
+    index: '04',
     title: 'NeuroScan AI',
     discipline: 'AI / ML',
     desc: 'Brain tumor detection from MRI scans, running a 35 MB ONNX model on serverless infrastructure.',
     metric: '94.05% validation accuracy',
     tags: ['Python', 'ONNX', 'Flask'],
   },
-  {
-    id: 'studyflow',
-    index: '02',
-    title: 'StudyFlow',
-    discipline: 'Full stack / AI',
-    desc: 'An adaptive study planner that turns a syllabus PDF into a working schedule in under a minute.',
-    metric: 'Onboarding cut from 20 min to 45 s',
-    tags: ['Next.js', 'Gemini', 'Supabase'],
-  },
-  {
-    id: 'nimbusx',
-    index: '03',
-    title: 'Nimbus X',
-    discipline: 'Mobile',
-    desc: 'A real-time Android messaging app with private and group chats, media sharing and offline storage.',
-    metric: 'Cloud + local storage toggle',
-    tags: ['React Native', 'TypeScript', 'Redux'],
-  },
-  {
-    id: 'codeviz',
-    index: '04',
-    title: 'CodeViz',
-    discipline: 'Developer tooling',
-    desc: 'A step-through visualiser for algorithms and data structures, built on a locked-down client sandbox.',
-    metric: '100% client-side isolation',
-    tags: ['Monaco', 'D3.js', 'TypeScript'],
-  },
 ]
 
 const milestones = [
   { year: '2026', text: 'AI Automation intern, CSRBOX × IBM SkillsBuild × AICTE' },
-  { year: '2026', text: 'Shipped Nimbus X and CodeViz' },
+  { year: '2026', text: 'Shipped YojanaSaathi, FairLens & Software MRI' },
   { year: '2025', text: 'Built NeuroScan AI and StudyFlow' },
   { year: '2024', text: 'Started B.E. Computer Engineering, GEC Dahod' },
   { year: '2024', text: 'Diploma completed with CPI 8.33' },
@@ -84,7 +85,7 @@ const toolkit = [
 ]
 
 const stats = [
-  { value: '05', label: 'Projects shipped' },
+  { value: String(projectsData.length).padStart(2, '0'), label: 'Projects shipped' },
   { value: '02', label: 'Internships' },
   { value: '8.33', label: 'Diploma CPI' },
   { value: '2027', label: 'Graduating' },
@@ -198,7 +199,7 @@ export function ActiveWorkspace() {
                   alt="Portrait of Prem Rajesh"
                   width={1254}
                   height={1254}
-                  className="w-full h-full object-cover object-top grayscale-[0.12] contrast-[1.02]"
+                  className="w-full h-full object-cover object-top grayscale contrast-[1.05]"
                 />
                 <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#17130f]/80 via-[#17130f]/10 to-transparent" />
                 <div className="absolute bottom-3.5 left-4 right-4 flex items-end justify-between gap-3">
@@ -217,6 +218,60 @@ export function ActiveWorkspace() {
             </div>
           </motion.div>
         </section>
+
+        {/* ── Published Research Spotlight ── */}
+        <motion.section variants={stagger.item} className="mt-14 md:mt-20">
+          <div className="rounded-xl border border-primary/30 bg-gradient-to-br from-primary/[0.08] via-surface/60 to-transparent p-5 sm:p-6 shadow-[0_8px_30px_rgba(0,0,0,0.22)]">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/40 bg-primary/15 px-2.5 py-0.5 font-mono text-[10.5px] font-medium uppercase tracking-[0.12em] text-primary">
+                  <span className="h-1.5 w-1.5 rounded-full bg-primary" />
+                  Published Preprint · Dec 2026
+                </span>
+                <span className="font-mono text-[11px] text-muted-foreground/70">
+                  Zenodo · doi:10.5281/zenodo.25080482
+                </span>
+              </div>
+              <a
+                href="https://orcid.org/0009-0006-9428-5407"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-md border border-hairline bg-background/50 px-2.5 py-1 font-mono text-[11px] text-foreground/80 hover:border-primary/40 hover:text-primary transition-colors"
+              >
+                ORCID: 0009-0006-9428-5407
+                <ArrowUpRight className="w-3 h-3" />
+              </a>
+            </div>
+
+            <h2 className="mt-3.5 font-display text-[1.4rem] sm:text-[1.65rem] leading-snug tracking-[-0.015em] text-foreground">
+              Domain Coverage Prominence and Citation Ramp Collapse: A Diagnostic Study of Source-Weighted Precedence in AI Perception Research
+            </h2>
+            <p className="mt-2 text-[13.5px] leading-relaxed text-muted-foreground/80 max-w-3xl">
+              Independent replication and diagnostic study of the Two-Clock Model across 1,239 publishing domains, proving how single-week impulse truncation causes precedence collapse and introducing the (1, 1, 1) identity diagnostic.
+            </p>
+
+            <div className="mt-4 flex flex-wrap items-center gap-3">
+              <a
+                href="https://zenodo.org/records/25080482"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3.5 py-1.5 text-[12.5px] font-medium text-primary-foreground hover:opacity-90 transition-opacity"
+              >
+                Read on Zenodo
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+              <a
+                href="https://github.com/PREMRAJESH/two-clock-source-tiering"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-hairline-strong bg-surface/60 px-3.5 py-1.5 text-[12.5px] font-medium text-foreground/85 hover:text-foreground hover:border-primary/40 transition-colors"
+              >
+                View Code &amp; Data
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+            </div>
+          </div>
+        </motion.section>
 
         {/* ── Selected work ── */}
         <motion.section variants={stagger.item} className="mt-16 md:mt-24">
@@ -295,7 +350,7 @@ export function ActiveWorkspace() {
           <motion.div variants={stagger.item} className="lg:col-span-7">
             <h2 className="text-eyebrow pb-3.5 border-b border-hairline-strong">About</h2>
             <p className="mt-5 text-[13.5px] leading-[1.8] text-muted-foreground/85 max-w-xl">
-              I&apos;m in my third year of Computer Engineering at Government Engineering
+              I&apos;m in my final year of Computer Engineering at Government Engineering
               College, Dahod, after a diploma in Computer Software Engineering. My work sits
               between machine learning and product engineering: training models, then making
               them feel simple enough to actually use.

@@ -101,7 +101,7 @@ export function Sidebar() {
           )}
 
           {sidebarCollapsed && (
-            <div className="absolute left-full ml-2.5 px-2.5 py-1 rounded-md bg-popover text-[11px] whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-150 pointer-events-none z-50 shadow-[0_10px_30px_rgba(10,7,4,0.6)] text-foreground/90 border border-hairline">
+            <div className="absolute left-full ml-2.5 px-2.5 py-1 rounded-md bg-popover text-[13px] whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-150 pointer-events-none z-50 shadow-[0_10px_30px_rgba(10,7,4,0.6)] text-foreground/90 border border-hairline">
               {item.label}
             </div>
           )}
@@ -125,7 +125,7 @@ export function Sidebar() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="text-[10px] font-medium tracking-[0.16em] uppercase text-muted-foreground/60 font-mono"
+              className="text-[12px] font-medium tracking-[0.16em] uppercase text-muted-foreground/60 font-mono"
             >
               Workspace
             </motion.span>
@@ -163,7 +163,7 @@ export function Sidebar() {
         >
           <span className="relative shrink-0">
             <span className="block w-7 h-7 rounded-full overflow-hidden border border-hairline-strong bg-surface">
-              <img src="/avatar-small.jpg" alt="Prem Rajesh" className="w-full h-full object-cover object-top" />
+              <img src="/avatar-small.jpg" alt="Prem Rajesh" className="w-full h-full object-cover object-top grayscale" />
             </span>
             <span className="absolute -bottom-0.5 -right-0.5 w-2 h-2 rounded-full bg-accent ring-2 ring-sidebar" />
           </span>

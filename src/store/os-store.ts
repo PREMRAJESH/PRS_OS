@@ -176,7 +176,7 @@ export const useOSStore = create<OSState>((set, get) => ({
   activeWindow: null,
   commandPaletteOpen: false,
   sidebarCollapsed: false,
-  currentTheme: 'ai-lab',
+  currentTheme: 'slate',
   maxZIndex: 100,
   workArea: DEFAULT_WORKAREA,
 

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react'
 import { AnimatePresence } from 'framer-motion'
-import { BatteryMedium, ChevronLeft, Signal, Wifi } from 'lucide-react'
+import { Signal, Wifi } from 'lucide-react'
 import { useOSStore } from '@/store/os-store'
 import { MobileAppScreen } from './mobile-app-screen'
 import { MobileDrawer } from './mobile-drawer'
@@ -56,6 +56,7 @@ export function MobileOS() {
     setApp(id)
     setOverlay('none')
     setRecents((prev) => [id, ...prev.filter((entry) => entry !== id)].slice(0, 6))
+    window.history.pushState({ prsMobileApp: id }, '')
   }, [])
 
   const goHome = useCallback(() => {
@@ -98,13 +99,17 @@ export function MobileOS() {
     if (overlay === 'recents') setOverlay('none')
   }, [app, overlay])
 
-  const openRecents = useCallback(() => {
-    setApp(null)
-    setOverlay('recents')
-  }, [])
-
   const screen = app ? 'app' : overlay === 'recents' ? 'recents' : 'home'
-  const backDisabled = screen === 'home'
+
+  useEffect(() => {
+    const onPopState = () => {
+      if (app || overlay !== 'none') {
+        handleBack()
+      }
+    }
+    window.addEventListener('popstate', onPopState)
+    return () => window.removeEventListener('popstate', onPopState)
+  }, [app, overlay, handleBack])
 
   return (
     <div
@@ -137,7 +142,7 @@ export function MobileOS() {
             <Signal className="h-3.5 w-3.5" strokeWidth={2} />
             <Wifi className="h-3.5 w-3.5" strokeWidth={2} />
             <span className="flex items-center gap-1">
-              <BatteryMedium className="h-4 w-4" strokeWidth={1.8} />
+
               <span className="text-[9.5px] font-medium tabular">86</span>
             </span>
           </span>
@@ -173,46 +178,7 @@ export function MobileOS() {
         </AnimatePresence>
       </div>
 
-      {/* 3-button Android navigation */}
-      <div
-        className="relative z-30 shrink-0 border-t border-hairline bg-background/80 backdrop-blur-xl"
-        style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
-      >
-        <div className="mx-auto flex h-14 w-full max-w-lg items-center justify-around px-7">
-          <button
-            onClick={handleBack}
-            disabled={backDisabled}
-            aria-label="Back"
-            className="flex h-12 w-16 items-center justify-center rounded-full text-foreground/60 transition-colors active:bg-foreground/[0.06] disabled:opacity-25"
-          >
-            <ChevronLeft className="h-5 w-5" strokeWidth={1.8} />
-          </button>
 
-          <button
-            onClick={goHome}
-            aria-label="Home"
-            className="flex h-12 w-16 items-center justify-center rounded-full transition-colors active:bg-foreground/[0.06]"
-          >
-            <span
-              className={`h-[17px] w-[17px] rounded-full border-[1.5px] transition-colors ${
-                screen === 'home' ? 'border-primary bg-primary/15' : 'border-foreground/45'
-              }`}
-            />
-          </button>
-
-          <button
-            onClick={openRecents}
-            aria-label="Recent apps"
-            className="flex h-12 w-16 items-center justify-center rounded-full transition-colors active:bg-foreground/[0.06]"
-          >
-            <span
-              className={`h-[15px] w-[15px] rounded-[3px] border-[1.5px] transition-colors ${
-                screen === 'recents' ? 'border-primary bg-primary/15' : 'border-foreground/45'
-              }`}
-            />
-          </button>
-        </div>
-      </div>
 
       {/* Overlays */}
       <AnimatePresence>
