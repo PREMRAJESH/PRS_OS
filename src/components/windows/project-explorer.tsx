@@ -1,5 +1,7 @@
 'use client'
 
+import { useOSStore } from '@/store/os-store'
+
 import { useState, useMemo, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { projectsData, categoryColors, type ProjectData, type FileNode } from '@/data/projects'
@@ -278,18 +280,100 @@ export function ProjectExplorer() {
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
                 {/* Left side: Markdown details */}
                 <div className="lg:col-span-7 space-y-6">
-                  {renderMarkdown(currentTab?.fileContent || '')}
+                  {currentFileName === 'Overview.md' ? (
+                    <div className="space-y-5">
+                      <div>
+                        <h3 className="text-[11px] font-mono uppercase tracking-[0.13em] text-primary/90">
+                          The Problem
+                        </h3>
+                        <p className="mt-1.5 text-[13px] leading-relaxed text-muted-foreground/80">
+                          {currentProject.challenges[0] || currentProject.tagline}
+                        </p>
+                      </div>
+
+                      <div>
+                        <h3 className="text-[11px] font-mono uppercase tracking-[0.13em] text-primary/90">
+                          What Solves It
+                        </h3>
+                        <p className="mt-1.5 text-[13px] leading-relaxed text-muted-foreground/80">
+                          {currentProject.overview}
+                        </p>
+                      </div>
+
+                      <div>
+                        <h3 className="text-[11px] font-mono uppercase tracking-[0.13em] text-primary/90">
+                          What I Made
+                        </h3>
+                        <p className="mt-1.5 text-[13px] leading-relaxed text-muted-foreground/80">
+                          {currentProject.architecture}
+                        </p>
+                        <div className="mt-3 flex flex-wrap gap-1.5">
+                          {currentProject.stack.slice(0, 6).map((t) => (
+                            <span
+                              key={t.name}
+                              className="rounded border border-hairline bg-surface/60 px-2 py-0.5 font-mono text-[11px] text-foreground/80"
+                            >
+                              {t.name}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  ) : (
+                    renderMarkdown(currentTab?.fileContent || '')
+                  )}
                 </div>
 
                 {/* Right side: Interactive layout based on which file is open */}
                 <div className="lg:col-span-5 space-y-6">
                   {currentFileName === 'Overview.md' && (
                     <div className="space-y-4">
-                      <div className="flex items-center gap-2 mb-1">
-                        <Monitor className="w-4 h-4 text-primary" />
-                        <h2 className="text-[9px] font-mono uppercase tracking-[0.13em] text-muted-foreground/40">Interface preview</h2>
+                      <div className="flex items-center justify-between gap-2 mb-1">
+                        <div className="flex items-center gap-2">
+                          <Monitor className="w-4 h-4 text-primary" />
+                          <h2 className="text-[11px] font-mono uppercase tracking-[0.13em] text-muted-foreground/60">Software preview</h2>
+                        </div>
+                        {currentProject.demo && (
+                          <button
+                            type="button"
+                            onClick={() => useOSStore.getState().openBrowser(currentProject.demo!, currentProject.name)}
+                            className="text-[11px] font-mono text-primary hover:underline cursor-pointer"
+                          >
+                            Open in Browser →
+                          </button>
+                        )}
                       </div>
-                      <ProjectPreviewMock projectId={currentProject.id} />
+                      {currentProject.demo ? (
+                        <button
+                          type="button"
+                          onClick={() => useOSStore.getState().openBrowser(currentProject.demo!, currentProject.name)}
+                          className="group relative w-full overflow-hidden rounded-lg border border-hairline-strong bg-surface/60 text-left transition-all hover:border-primary/50 cursor-pointer"
+                        >
+                          <div className="flex items-center gap-1.5 border-b border-hairline bg-background/60 px-3 py-1.5">
+                            <span className="h-2 w-2 rounded-full bg-muted-foreground/30" />
+                            <span className="h-2 w-2 rounded-full bg-muted-foreground/30" />
+                            <span className="h-2 w-2 rounded-full bg-muted-foreground/30" />
+                            <span className="ml-2 truncate font-mono text-[10px] text-muted-foreground/60">
+                              {currentProject.demo}
+                            </span>
+                          </div>
+                          <div className="relative h-[220px] w-full overflow-hidden bg-background">
+                            <iframe
+                              src={currentProject.demo}
+                              title={`${currentProject.name} live preview`}
+                              className="pointer-events-none h-[660px] w-[300%] origin-top-left scale-[0.3333] border-0"
+                              loading="lazy"
+                            />
+                            <div className="absolute inset-0 bg-transparent group-hover:bg-primary/5 transition-colors flex items-end justify-end p-2.5">
+                              <span className="rounded bg-background/85 backdrop-blur-sm border border-hairline px-2 py-1 font-mono text-[10px] text-foreground/85 opacity-0 group-hover:opacity-100 transition-opacity">
+                                Click to open Browser
+                              </span>
+                            </div>
+                          </div>
+                        </button>
+                      ) : (
+                        <ProjectPreviewMock projectId={currentProject.id} />
+                      )}
                     </div>
                   )}
 

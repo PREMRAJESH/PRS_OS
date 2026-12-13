@@ -196,7 +196,7 @@ export function AboutWindow() {
                   {project.tagline}
                 </p>
                 <div className="mt-3 flex flex-wrap gap-1.5">
-                  {(project.techStack ?? []).slice(0, 3).map((tech) => (
+                  {(project.stack ?? []).slice(0, 3).map((tech) => (
                     <span
                       key={tech.name}
                       className="px-2 py-0.5 rounded bg-background/60 border border-hairline text-[11px] font-mono text-muted-foreground/65"

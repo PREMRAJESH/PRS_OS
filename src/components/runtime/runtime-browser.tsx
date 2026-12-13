@@ -30,30 +30,16 @@ interface Tab {
 
 const DEFAULT_TABS: Tab[] = [
   {
-    id: "neuroscan-live",
-    url: "https://neuroscan-pink.vercel.app/",
-    title: "NeuroScan AI",
-    icon: Zap,
-    isLoading: false,
-  },
-  {
-    id: "studyflow-live",
-    url: "https://studyflow-aii.vercel.app/",
-    title: "StudyFlow",
-    icon: Zap,
-    isLoading: false,
-  },
-  {
-    id: "codeviz-live",
-    url: "https://code-visualizer.vercel.app/",
-    title: "CodeViz Production",
-    icon: Zap,
+    id: "new-tab",
+    url: "",
+    title: "New Tab",
+    icon: Globe,
     isLoading: false,
   },
 ];
 
 export function RuntimeBrowser() {
-  const { windows, activeWindow } = useOSStore();
+  const { windows, activeWindow, browserUrl, browserTitle, clearBrowserUrl } = useOSStore();
   const win = windows.find((w) => w.id === activeWindow);
 
   const [tabs, setTabs] = useState<Tab[]>(DEFAULT_TABS);
@@ -65,6 +51,25 @@ export function RuntimeBrowser() {
   const [dimensions, setDimensions] = useState({ width: 800, height: 600 });
 
   const activeTab = tabs.find((t) => t.id === activeTabId) || tabs[0];
+
+  // Open URL requested from Software Preview in Projects
+  useEffect(() => {
+    if (!browserUrl) return;
+    const newId = `tab-${Date.now()}`;
+    const newTab: Tab = {
+      id: newId,
+      url: browserUrl,
+      title: browserTitle || browserUrl,
+      icon: Globe,
+      isLoading: true,
+    };
+    setTabs((prev) =>
+      prev.length === 1 && !prev[0].url ? [newTab] : [...prev, newTab]
+    );
+    setActiveTabId(newId);
+    setUrlInput(browserUrl);
+    clearBrowserUrl();
+  }, [browserUrl, browserTitle, clearBrowserUrl]);
 
   // ResizeObserver to handle real-time iframe resizing and viewport scaling
   useEffect(() => {
@@ -132,7 +137,10 @@ export function RuntimeBrowser() {
 
   const closeTab = (id: string, e: React.MouseEvent) => {
     e.stopPropagation();
-    if (tabs.length === 1) return;
+    if (tabs.length === 1) {
+      if (win) useOSStore.getState().closeWindow(win.id);
+      return;
+    }
     const newTabs = tabs.filter((t) => t.id !== id);
     setTabs(newTabs);
     if (activeTabId === id) {
@@ -315,24 +323,69 @@ export function RuntimeBrowser() {
                       transformOrigin: "top left",
                     }}
                   >
-                    <iframe
-                      ref={iframeRef}
-                      src={activeTab.url}
-                      style={{
-                        width: "100%",
-                        height: "100%",
-                        border: "none",
-                        margin: 0,
-                        padding: 0,
-                        display: "block",
-                        background: "#0a0a0b",
-                      }}
-                      className={`transition-opacity duration-500 ${activeTab.isLoading ? "opacity-0" : "opacity-100"}`}
-                      onLoad={onIframeLoad}
-                      title={activeTab.title}
-                      sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope"
-                    />
+                    {activeTab.url ? (
+                      <iframe
+                        ref={iframeRef}
+                        src={activeTab.url}
+                        style={{
+                          width: "100%",
+                          height: "100%",
+                          border: "none",
+                          margin: 0,
+                          padding: 0,
+                          display: "block",
+                          background: "#0a0a0b",
+                        }}
+                        className={`transition-opacity duration-500 ${activeTab.isLoading ? "opacity-0" : "opacity-100"}`}
+                        onLoad={onIframeLoad}
+                        title={activeTab.title}
+                        sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope"
+                      />
+                    ) : (
+                      <div className="flex h-full w-full flex-col items-center justify-center bg-[#0d1016] px-6 text-center">
+                        <div className="mb-6 flex items-center gap-2.5 text-foreground/80">
+                          <Globe className="h-6 w-6 text-primary" />
+                          <span className="font-display text-2xl tracking-tight">Browser</span>
+                        </div>
+                        <form
+                          onSubmit={(e) => {
+                            e.preventDefault();
+                            const raw = urlInput.trim();
+                            if (!raw) return;
+                            const isUrl = raw.includes(".") && !raw.includes(" ");
+                            let target = isUrl
+                              ? raw.startsWith("http")
+                                ? raw
+                                : `https://${raw}`
+                              : `https://www.google.com/search?igu=1&q=${encodeURIComponent(raw)}`;
+                            if (target.includes("google.com") && !target.includes("igu=1")) {
+                              target += (target.includes("?") ? "&" : "?") + "igu=1";
+                            }
+                            setTabs((prev) =>
+                              prev.map((t) =>
+                                t.id === activeTab.id
+                                  ? { ...t, url: target, title: raw, isLoading: true }
+                                  : t
+                              )
+                            );
+                            setUrlInput(target);
+                          }}
+                          className="w-full max-w-xl"
+                        >
+                          <div className="flex items-center gap-3 rounded-full border border-hairline-strong bg-surface/80 px-5 py-3 shadow-lg focus-within:border-primary/60">
+                            <Search className="h-4 w-4 text-muted-foreground/60 shrink-0" />
+                            <input
+                              type="text"
+                              value={urlInput}
+                              onChange={(e) => setUrlInput(e.target.value)}
+                              placeholder="Search the web or enter a URL..."
+                              className="w-full bg-transparent text-sm text-foreground placeholder:text-muted-foreground/50 focus:outline-none"
+                            />
+                          </div>
+                        </form>
+                      </div>
+                    )}
 
                     {activeTab.isLoading && (
                       <div

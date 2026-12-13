@@ -56,6 +56,8 @@ interface OSState {
   commandPaletteOpen: boolean
   sidebarCollapsed: boolean
   currentTheme: ThemeName
+  browserUrl: string | null
+  browserTitle: string | null
   maxZIndex: number
   /** Real usable area where windows may live (measured from the desktop <main>) */
   workArea: WorkArea
@@ -70,6 +72,8 @@ interface OSState {
   toggleCommandPalette: () => void
   toggleSidebar: () => void
   setTheme: (theme: ThemeName) => void
+  openBrowser: (url: string, title?: string) => void
+  clearBrowserUrl: () => void
   updateWindowPosition: (id: string, position: { x: number; y: number }) => void
   updateWindowSize: (id: string, size: { width: number; height: number }) => void
   setDockRect: (id: string, rect: { x: number; y: number; width: number; height: number }) => void
@@ -176,7 +180,9 @@ export const useOSStore = create<OSState>((set, get) => ({
   activeWindow: null,
   commandPaletteOpen: false,
   sidebarCollapsed: false,
-  currentTheme: 'slate',
+  currentTheme: 'ai-lab',
+  browserUrl: null,
+  browserTitle: null,
   maxZIndex: 100,
   workArea: DEFAULT_WORKAREA,
 
@@ -412,6 +418,13 @@ export const useOSStore = create<OSState>((set, get) => ({
 
   setTheme: (theme) => {
     set({ currentTheme: theme })
+  },
+  openBrowser: (url, title) => {
+    set({ browserUrl: url, browserTitle: title || url })
+    get().openWindow('runtime')
+  },
+  clearBrowserUrl: () => {
+    set({ browserUrl: null, browserTitle: null })
   },
 
   updateWindowPosition: (id, position) => {

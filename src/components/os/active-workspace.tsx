@@ -16,7 +16,7 @@ import {
   Code2,
 } from 'lucide-react'
 
-const stagger: Variants = {
+const stagger: Record<'container' | 'item', Variants> = {
   container: {
     hidden: { opacity: 0 },
     show: {
