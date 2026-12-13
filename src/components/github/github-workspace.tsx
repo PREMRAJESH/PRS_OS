@@ -25,43 +25,43 @@ interface Repo {
 const fallbackRepos: Repo[] = [
   {
     id: -1,
-    name: 'NeuroScan',
-    full_name: 'PREMRAJESH/NeuroScan',
-    description: 'Brain tumour detection from MRI scans with an ONNX runtime and clinical guardrails.',
-    language: 'Python',
+    name: 'YojanaSaathi',
+    full_name: 'Yojana-Saathi/Yojana-Saathi',
+    description: 'Agentic platform that helps Indian citizens discover government welfare schemes.',
+    language: 'TypeScript',
     forks_count: 0,
-    html_url: 'https://github.com/PREMRAJESH/NeuroScan',
-    homepage: 'https://neuroscan-pink.vercel.app/',
+    html_url: 'https://github.com/Yojana-Saathi/Yojana-Saathi',
+    homepage: 'https://yojana-saathi-seven.vercel.app/',
   },
   {
     id: -2,
-    name: 'StudyFlow',
-    full_name: 'PREMRAJESH/StudyFlow',
-    description: 'An AI study planner that turns a syllabus into a working weekly schedule.',
-    language: 'TypeScript',
+    name: 'Fairlens',
+    full_name: 'PREMRAJESH/Fairlens',
+    description: 'Multi-agent bias & fairness auditing system built with Google ADK and Gemini 2.5.',
+    language: 'Python',
     forks_count: 0,
-    html_url: 'https://github.com/PREMRAJESH/StudyFlow',
-    homepage: 'https://studyflow-aii.vercel.app/',
+    html_url: 'https://github.com/PREMRAJESH/Fairlens',
+    homepage: 'https://fairlens-verdict.vercel.app/',
   },
   {
     id: -3,
-    name: 'NimbusX',
-    full_name: 'PREMRAJESH/NimbusX',
-    description: 'A real-time Android messaging app with private and group chats.',
+    name: 'Software-MRI',
+    full_name: 'PREMRAJESH/Software-MRI',
+    description: 'Interactive 3D codebase dependency & architecture visualizer powered by Three.js.',
     language: 'TypeScript',
     forks_count: 0,
-    html_url: 'https://github.com/PREMRAJESH/NimbusX',
-    homepage: '',
+    html_url: 'https://github.com/PREMRAJESH/Software-MRI',
+    homepage: 'https://software-mri.vercel.app/',
   },
   {
     id: -4,
-    name: 'CodeViz',
-    full_name: 'PREMRAJESH/CodeViz',
-    description: 'A step-through code and algorithm visualiser running in a client sandbox.',
+    name: 'Tend',
+    full_name: 'PREMRAJESH/Tend',
+    description: 'Ambient personal & project health tracker with calm visual feedback.',
     language: 'TypeScript',
     forks_count: 0,
-    html_url: 'https://github.com/PREMRAJESH/CodeViz',
-    homepage: 'https://code-visualizer.vercel.app/',
+    html_url: 'https://github.com/PREMRAJESH/Tend',
+    homepage: 'https://tend-seven-fawn.vercel.app/',
   },
 ]
 
@@ -100,10 +100,23 @@ export function GithubWorkspace() {
         }
 
         if (Array.isArray(reposData)) {
-          const pinnedRepos = ['NeuroScan', 'StudyFlow', 'NimbusX', 'CodeViz']
+          const pinnedRepos = [
+            'Fairlens',
+            'Software-MRI',
+            'Tend',
+            'two-clock-source-tiering',
+            'NeuroScan',
+            'Page-Pulse',
+            'CodeViz',
+          ]
           setRepos(
             reposData
               .filter(r => pinnedRepos.includes(r.name))
+              .map(r =>
+                r.name === 'CodeViz' && !r.homepage
+                  ? { ...r, homepage: 'https://code-visualizer.vercel.app/' }
+                  : r
+              )
               .sort((a, b) => b.forks_count - a.forks_count)
           )
         }
@@ -192,40 +205,49 @@ export function GithubWorkspace() {
               </span>
             </div>
 
-            <div className="mt-2">
+            <div className="mt-3">
               {loading ? (
                 <div className="py-8 text-center text-[11px] font-mono text-muted-foreground/40">
                   Loading repositories…
                 </div>
               ) : (
-                displayRepos.map((repo, index) => (
-                  <motion.a
-                    key={repo.id}
-                    href={repo.html_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    initial={{ opacity: 0, y: 6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: index * 0.05, duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                    className="group flex items-start gap-4 py-4 border-b border-hairline last:border-b-0"
-                  >
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-baseline gap-2.5 flex-wrap">
-                        <h3 className="text-[13px] text-foreground/90 group-hover:text-primary transition-colors">
-                          {repo.name}
-                        </h3>
-                        <span className="text-[9px] font-mono text-muted-foreground/30">
-                          {repo.full_name.split('/')[0].toLowerCase()}/{repo.full_name.split('/')[1]}
-                        </span>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {displayRepos.map((repo, index) => (
+                    <motion.a
+                      key={repo.id}
+                      href={repo.html_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: index * 0.05, duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                      className="group flex flex-col justify-between p-4 rounded-lg border border-hairline bg-foreground/[0.015] hover:bg-foreground/[0.035] hover:border-hairline-strong transition-colors"
+                    >
+                      <div>
+                        <div className="flex items-center justify-between gap-2">
+                          <div className="flex items-center gap-2 min-w-0">
+                            <h3 className="text-[13.5px] font-medium text-foreground/95 group-hover:text-primary transition-colors truncate">
+                              {repo.name}
+                            </h3>
+                            <span className="shrink-0 rounded-full border border-hairline px-2 py-0.5 font-mono text-[9.5px] text-muted-foreground/60">
+                              Public
+                            </span>
+                          </div>
+                          {repo.homepage && (
+                            <span className="shrink-0 rounded border border-primary/30 bg-primary/10 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-wider text-primary">
+                              Live
+                            </span>
+                          )}
+                        </div>
+                        <p className="mt-2 text-[12px] leading-relaxed text-muted-foreground/70 line-clamp-2">
+                          {repo.description || 'No description'}
+                        </p>
                       </div>
-                      <p className="mt-1 text-[11.5px] leading-relaxed text-muted-foreground/60 line-clamp-2">
-                        {repo.description || 'No description'}
-                      </p>
-                      <div className="mt-2 flex items-center gap-4 text-[9.5px] font-mono text-muted-foreground/40">
+                      <div className="mt-3.5 flex items-center gap-4 text-[10.5px] font-mono text-muted-foreground/55">
                         {repo.language && (
                           <span className="flex items-center gap-1.5">
                             <Circle
-                              className="w-1.5 h-1.5"
+                              className="w-2 h-2"
                               style={{
                                 fill: languageColors[repo.language] || '#a0988c',
                                 color: languageColors[repo.language] || '#a0988c',
@@ -236,18 +258,9 @@ export function GithubWorkspace() {
                         )}
                         <span>{repo.forks_count} forks</span>
                       </div>
-                    </div>
-
-                    <div className="flex flex-col items-end gap-2 shrink-0 pt-0.5">
-                      {repo.homepage && (
-                        <span className="text-[8.5px] font-mono tracking-[0.08em] uppercase px-1.5 py-0.5 rounded border border-accent/25 bg-accent/[0.06] text-accent/90">
-                          Live
-                        </span>
-                      )}
-                      <ArrowUpRight className="w-3.5 h-3.5 text-muted-foreground/25 group-hover:text-primary transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                    </div>
-                  </motion.a>
-                ))
+                    </motion.a>
+                  ))}
+                </div>
               )}
             </div>
           </div>
