@@ -56,7 +56,7 @@ export function AboutWindow() {
               <img
                 src="/avatar.jpg"
                 alt="Prem Rajesh"
-                className="w-full h-full object-cover object-top grayscale"
+                className="w-full h-full object-cover object-top portrait-auto transition-[filter] duration-500"
               />
             </div>
             <span className="absolute -bottom-1.5 -right-1.5 flex items-center gap-1 px-1.5 py-0.5 rounded bg-popover border border-hairline text-[10px] font-mono tracking-[0.1em] uppercase text-accent">
@@ -184,7 +184,7 @@ export function AboutWindow() {
               <button
                 key={project.id}
                 onClick={() => useOSStore.getState().openWindow('projects')}
-                className="group text-left p-4 rounded-lg border border-hairline bg-surface/40 hover:bg-surface/80 hover:border-hairline-strong transition-all cursor-pointer"
+                className="group text-left p-4 rounded-lg border border-hairline bg-card hover:bg-card/80 hover:border-hairline-strong transition-all cursor-pointer"
               >
                 <div className="flex items-center justify-between gap-2">
                   <h3 className="text-[14px] font-medium text-foreground/90 group-hover:text-primary transition-colors">

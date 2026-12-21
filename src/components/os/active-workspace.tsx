@@ -3,6 +3,7 @@
 import { motion, type Variants } from 'framer-motion'
 import { useOSStore } from '@/store/os-store'
 import { projectsData } from '@/data/projects'
+import { StackedCards } from '@/components/os/stacked-cards'
 import {
   ArrowUpRight,
   ArrowRight,
@@ -199,7 +200,7 @@ export function ActiveWorkspace() {
                   alt="Portrait of Prem Rajesh"
                   width={1254}
                   height={1254}
-                  className="w-full h-full object-cover object-top grayscale contrast-[1.05]"
+                  className="w-full h-full object-cover object-top portrait-auto transition-[filter] duration-500"
                 />
                 <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#17130f]/80 via-[#17130f]/10 to-transparent" />
                 <div className="absolute bottom-3.5 left-4 right-4 flex items-end justify-between gap-3">
@@ -221,7 +222,7 @@ export function ActiveWorkspace() {
 
         {/* ── Published Research Spotlight ── */}
         <motion.section variants={stagger.item} className="mt-14 md:mt-20">
-          <div className="rounded-xl border border-primary/30 bg-gradient-to-br from-primary/[0.08] via-surface/60 to-transparent p-5 sm:p-6 shadow-[0_8px_30px_rgba(0,0,0,0.22)]">
+          <div className="rounded-xl border border-primary/30 bg-card/90 p-5 sm:p-6 shadow-[0_8px_24px_var(--shadow,rgba(0,0,0,0.12))]">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap items-center gap-2.5">
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/40 bg-primary/15 px-2.5 py-0.5 font-mono text-[10.5px] font-medium uppercase tracking-[0.12em] text-primary">
@@ -264,7 +265,7 @@ export function ActiveWorkspace() {
                 href="https://github.com/PREMRAJESH/two-clock-source-tiering"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-hairline-strong bg-surface/60 px-3.5 py-1.5 text-[12.5px] font-medium text-foreground/85 hover:text-foreground hover:border-primary/40 transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-hairline-strong bg-background/70 px-3.5 py-1.5 text-[12.5px] font-medium text-foreground/85 hover:text-foreground hover:border-primary/40 transition-colors"
               >
                 View Code &amp; Data
                 <ArrowUpRight className="w-3.5 h-3.5" />
@@ -289,60 +290,18 @@ export function ActiveWorkspace() {
             </button>
           </div>
 
-          <div>
-            {selectedWork.map((project) => (
-              <button
-                key={project.id}
-                onClick={() => openWindow('projects', undefined, project.id)}
-                className="group w-full text-left grid grid-cols-[28px_1fr_auto] sm:grid-cols-[34px_minmax(0,1.05fr)_minmax(0,1.2fr)_auto] gap-x-4 gap-y-1 items-baseline py-5 border-b border-hairline hover:bg-foreground/[0.022] transition-colors px-2 -mx-2 rounded-sm"
-              >
-                <span className="font-mono text-[10px] text-muted-foreground/35 group-hover:text-primary/70 transition-colors">
-                  {project.index}
-                </span>
-
-                <div className="min-w-0">
-                  <div className="flex items-baseline gap-2.5 flex-wrap">
-                    <h3 className="text-[17px] leading-tight tracking-[-0.01em] text-foreground/90 group-hover:text-foreground transition-colors">
-                      {project.title}
-                    </h3>
-                    <span className="text-[9px] font-mono tracking-[0.1em] uppercase text-muted-foreground/40">
-                      {project.discipline}
-                    </span>
-                  </div>
-                  <p className="mt-1.5 text-[12px] leading-relaxed text-muted-foreground/70 max-w-md sm:hidden">
-                    {project.desc}
-                  </p>
-                  <div className="flex flex-wrap gap-1.5 mt-2.5 sm:hidden">
-                    {project.tags.map(tag => (
-                      <span key={tag} className="text-[9.5px] font-mono text-muted-foreground/55 border border-hairline px-1.5 py-0.5 rounded">
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="hidden sm:block min-w-0">
-                  <p className="text-[12px] leading-relaxed text-muted-foreground/70 max-w-md">
-                    {project.desc}
-                  </p>
-                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mt-2">
-                    {project.tags.map((tag, i) => (
-                      <span key={tag} className="text-[9.5px] font-mono text-muted-foreground/50">
-                        {tag}{i < project.tags.length - 1 && <span className="ml-2 text-muted-foreground/20">·</span>}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-4 justify-end">
-                  <span className="hidden xl:block text-[10px] font-mono text-muted-foreground/45 text-right max-w-[170px] leading-snug">
-                    {project.metric}
-                  </span>
-                  <ArrowUpRight className="w-4 h-4 text-muted-foreground/30 group-hover:text-primary transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                </div>
-              </button>
-            ))}
-          </div>
+          <StackedCards
+            items={selectedWork.map((p) => ({
+              id: p.id,
+              index: p.index,
+              title: p.title,
+              subtitle: p.discipline,
+              description: p.desc,
+              metric: p.metric,
+              tags: p.tags,
+            }))}
+            onSelect={(item) => useOSStore.getState().openBook(item.id)}
+          />
         </motion.section>
 
         {/* ── About + context ── */}

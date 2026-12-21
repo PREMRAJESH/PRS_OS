@@ -37,7 +37,8 @@ export interface Window {
   lastFocusedAt: number
 }
 
-export type ThemeName = 'ai-lab' | 'matrix' | 'minimal' | 'cyber' | 'synthwave' | 'ubuntu'
+import type { ThemeId } from '@/lib/themes'
+export type ThemeName = ThemeId
 
 export interface WorkArea {
   /** absolute screen-space offset of the work area (left edge) */
@@ -58,6 +59,7 @@ interface OSState {
   currentTheme: ThemeName
   browserUrl: string | null
   browserTitle: string | null
+  selectedBookId: string | null
   maxZIndex: number
   /** Real usable area where windows may live (measured from the desktop <main>) */
   workArea: WorkArea
@@ -74,6 +76,8 @@ interface OSState {
   setTheme: (theme: ThemeName) => void
   openBrowser: (url: string, title?: string) => void
   clearBrowserUrl: () => void
+  openBook: (bookId: string) => void
+  clearSelectedBook: () => void
   updateWindowPosition: (id: string, position: { x: number; y: number }) => void
   updateWindowSize: (id: string, size: { width: number; height: number }) => void
   setDockRect: (id: string, rect: { x: number; y: number; width: number; height: number }) => void
@@ -183,6 +187,7 @@ export const useOSStore = create<OSState>((set, get) => ({
   currentTheme: 'ai-lab',
   browserUrl: null,
   browserTitle: null,
+  selectedBookId: null,
   maxZIndex: 100,
   workArea: DEFAULT_WORKAREA,
 
@@ -418,6 +423,11 @@ export const useOSStore = create<OSState>((set, get) => ({
 
   setTheme: (theme) => {
     set({ currentTheme: theme })
+    if (typeof window !== 'undefined') {
+      try {
+        window.localStorage.setItem('prs-os-theme', theme)
+      } catch {}
+    }
   },
   openBrowser: (url, title) => {
     set({ browserUrl: url, browserTitle: title || url })
@@ -425,6 +435,13 @@ export const useOSStore = create<OSState>((set, get) => ({
   },
   clearBrowserUrl: () => {
     set({ browserUrl: null, browserTitle: null })
+  },
+  openBook: (bookId) => {
+    set({ selectedBookId: bookId })
+    get().openWindow('projects')
+  },
+  clearSelectedBook: () => {
+    set({ selectedBookId: null })
   },
 
   updateWindowPosition: (id, position) => {

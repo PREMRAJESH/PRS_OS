@@ -52,6 +52,10 @@ const themeLabels: Record<ThemeName, string> = {
   cyber: 'Clay',
   synthwave: 'Slate',
   ubuntu: 'Dusk',
+  daylight: 'Daylight',
+  linen: 'Linen',
+  meadow: 'Meadow',
+  mist: 'Mist',
 }
 
 const categoryOrder: CommandCategory[] = ['ai', 'apps', 'projects', 'navigation', 'themes', 'links']

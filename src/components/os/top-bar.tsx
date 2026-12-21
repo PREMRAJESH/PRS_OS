@@ -5,6 +5,7 @@ import { motion } from 'framer-motion'
 import { useOSStore } from '@/store/os-store'
 import { developerStatus } from '@/data/workspace'
 import { Search, GitBranch, Command, Settings } from 'lucide-react'
+import { ThemeToggle } from '@/components/theme/theme-toggle'
 
 export function TopBar() {
   const { toggleCommandPalette, openWindow } = useOSStore()
@@ -83,6 +84,8 @@ export function TopBar() {
         </div>
 
         <span className="hidden md:block h-3 w-px bg-hairline" />
+
+        <ThemeToggle />
 
         <button
           onClick={() => openWindow('settings')}

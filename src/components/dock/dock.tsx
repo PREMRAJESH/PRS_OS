@@ -72,7 +72,10 @@ export function Dock() {
       onMouseLeave={() => mouseX.set(Infinity)}
       className="fixed bottom-4 left-1/2 -translate-x-1/2 z-[1000]"
     >
-      <div className="flex items-end gap-1.5 px-2.5 py-2 rounded-2xl bg-glass backdrop-blur-xl border border-hairline shadow-[0_24px_60px_-20px_rgba(10,7,4,0.85),inset_0_1px_0_rgba(255,248,236,0.05)]">
+      <div
+        style={{ backgroundColor: 'var(--glass-bg)', viewTransitionName: 'none' }}
+        className="flex items-end gap-1.5 px-2.5 py-2 rounded-2xl backdrop-blur-xl border border-hairline shadow-[0_16px_40px_-12px_var(--shadow,rgba(0,0,0,0.25))]"
+      >
         {dockItems.map((item) => {
           const openInstances = windows.filter(w => w.type === item.type)
           const isActive = openInstances.some(w => w.id === activeWindow)

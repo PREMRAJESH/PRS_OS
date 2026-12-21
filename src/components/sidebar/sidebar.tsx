@@ -163,7 +163,7 @@ export function Sidebar() {
         >
           <span className="relative shrink-0">
             <span className="block w-7 h-7 rounded-full overflow-hidden border border-hairline-strong bg-surface">
-              <img src="/avatar-small.jpg" alt="Prem Rajesh" className="w-full h-full object-cover object-top grayscale" />
+              <img src="/avatar-small.jpg" alt="Prem Rajesh" className="w-full h-full object-cover object-top portrait-auto transition-[filter] duration-500" />
             </span>
             <span className="absolute -bottom-0.5 -right-0.5 w-2 h-2 rounded-full bg-accent ring-2 ring-sidebar" />
           </span>

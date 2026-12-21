@@ -258,7 +258,8 @@
 }
 
 .window-surface {
-  background: linear-gradient(180deg, oklch(0.19 0.008 70) 0%, var(--window) 42%);
+  background: var(--window-bg, var(--window));
+  transition: background-color 0.35s ease, color 0.35s ease;
 }
 
 .hairline-t {
@@ -689,4 +690,114 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* ── Light Themes ── */
+.theme-daylight {
+  --background: #faf7f2;
+  --foreground: #1c1814;
+  --card: #f1ece3;
+  --card-foreground: #1c1814;
+  --popover: #fffdf9;
+  --popover-foreground: #1c1814;
+  --primary: #b86b23;
+  --primary-foreground: #fffdf9;
+  --secondary: #e8e1d5;
+  --secondary-foreground: #1c1814;
+  --muted: #e8e1d5;
+  --muted-foreground: #63594d;
+  --accent: #3b6e57;
+  --accent-foreground: #fffdf9;
+  --border: rgba(28, 24, 20, 0.12);
+  --input: rgba(28, 24, 20, 0.12);
+  --ring: #b86b23;
+  color-scheme: light;
+}
+
+.theme-linen {
+  --background: #f8f3ec;
+  --foreground: #241b15;
+  --card: #efe6da;
+  --card-foreground: #241b15;
+  --popover: #fdfaf5;
+  --popover-foreground: #241b15;
+  --primary: #a85734;
+  --primary-foreground: #fdfaf5;
+  --secondary: #e6dacb;
+  --secondary-foreground: #241b15;
+  --muted: #e6dacb;
+  --muted-foreground: #6b5a4e;
+  --accent: #7a6242;
+  --accent-foreground: #fdfaf5;
+  --border: rgba(36, 27, 21, 0.12);
+  --input: rgba(36, 27, 21, 0.12);
+  --ring: #a85734;
+  color-scheme: light;
+}
+
+.theme-meadow {
+  --background: #f3f7f4;
+  --foreground: #152019;
+  --card: #e7efe9;
+  --card-foreground: #152019;
+  --popover: #fbfdfb;
+  --popover-foreground: #152019;
+  --primary: #3b6e52;
+  --primary-foreground: #fbfdfb;
+  --secondary: #dce7df;
+  --secondary-foreground: #152019;
+  --muted: #dce7df;
+  --muted-foreground: #516658;
+  --accent: #647533;
+  --accent-foreground: #fbfdfb;
+  --border: rgba(21, 32, 25, 0.12);
+  --input: rgba(21, 32, 25, 0.12);
+  --ring: #3b6e52;
+  color-scheme: light;
+}
+
+.theme-mist {
+  --background: #f3f6fa;
+  --foreground: #161e26;
+  --card: #e7edf4;
+  --card-foreground: #161e26;
+  --popover: #fbfcfe;
+  --popover-foreground: #161e26;
+  --primary: #2f6594;
+  --primary-foreground: #fbfcfe;
+  --secondary: #dce4ee;
+  --secondary-foreground: #161e26;
+  --muted: #dce4ee;
+  --muted-foreground: #536270;
+  --accent: #2e787a;
+  --accent-foreground: #fbfcfe;
+  --border: rgba(22, 30, 38, 0.12);
+  --input: rgba(22, 30, 38, 0.12);
+  --ring: #2f6594;
+  color-scheme: light;
+}
+
+/* ── View Transitions Water-Spread ── */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  filter: url(#prs-water-ripple);
+}
+
+/* Prevent stale glass/backdrop layers during view transitions */
+aside,
+[class*="backdrop-blur"] {
+  view-transition-name: none;
+}
+
+/* Portrait: B&W by default (dark mode), full color only in light mode */
+.portrait-auto {
+  filter: grayscale(100%) contrast(1.05);
+}
+html[data-theme-mode="light"] .portrait-auto {
+  filter: none;
 }

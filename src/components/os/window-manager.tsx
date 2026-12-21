@@ -3,7 +3,7 @@
 import { AnimatePresence } from 'framer-motion'
 import { useOSStore } from '@/store/os-store'
 import { OSWindow } from './os-window'
-import { ProjectExplorer } from '../windows/project-explorer'
+import { LibraryWindow } from '../library/library-window'
 import { TerminalWindow } from '../terminal/terminal-window'
 import { ResumeViewer } from '../resume/resume-viewer'
 import { SkillsWindow } from '../windows/skills-window'
@@ -35,7 +35,7 @@ export function WindowManager() {
 function WindowContent({ type, initialQuery }: { type: string; initialQuery?: string | null }) {
   switch (type) {
     case 'projects':
-      return <ProjectExplorer />
+      return <LibraryWindow />
     case 'github':
       return <GithubWorkspace />
     case 'terminal':

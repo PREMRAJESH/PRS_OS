@@ -138,7 +138,7 @@ export function GithubWorkspace() {
         <div className="max-w-3xl mx-auto flex flex-col sm:flex-row sm:items-center gap-5">
           <div className="relative shrink-0">
             <div className="w-[64px] h-[64px] rounded-full overflow-hidden ring-1 ring-hairline-strong bg-surface">
-              <img src="/avatar-small.jpg" alt="Prem Rajesh" className="w-full h-full object-cover object-top grayscale" />
+              <img src="/avatar-small.jpg" alt="Prem Rajesh" className="w-full h-full object-cover object-top portrait-auto transition-[filter] duration-500" />
             </div>
             <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-accent ring-2 ring-window" />
           </div>
