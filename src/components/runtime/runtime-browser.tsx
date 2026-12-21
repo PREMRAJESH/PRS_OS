@@ -18,6 +18,7 @@ import {
   Lock,
   Loader2,
   Settings,
+  PanelLeft,
 } from "lucide-react";
 
 interface Tab {
@@ -151,13 +152,14 @@ export function RuntimeBrowser() {
   const addTab = () => {
     const newTab: Tab = {
       id: `tab-${Date.now()}`,
-      url: "https://google.com",
+      url: "",
       title: "New Tab",
       icon: Search,
       isLoading: false,
     };
     setTabs([...tabs, newTab]);
     setActiveTabId(newTab.id);
+    setUrlInput("");
   };
 
   return (
@@ -166,17 +168,19 @@ export function RuntimeBrowser() {
     >
       {/* ── Arc-style Sidebar ───────────────── */}
       <motion.aside
+        initial={false}
         animate={{
           width: isSidebarCollapsed ? 0 : 240,
           opacity: isSidebarCollapsed ? 0 : 1,
         }}
-        className="flex flex-col border-r border-hairline bg-window-chrome/40 z-20"
+        transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+        className="flex flex-col border-r border-hairline bg-window-chrome/40 z-20 overflow-hidden shrink-0"
       >
         <div className="p-4 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <div className="w-3 h-3 rounded-full bg-primary animate-pulse" />
-            <span className="text-xs font-black uppercase tracking-widest text-muted-foreground/40">
-              Runtime
+            <img src="/icon.svg" alt="PRS" className="w-4 h-4 rounded" />
+            <span className="text-xs font-semibold tracking-wide text-foreground/85">
+              PRS Browser
             </span>
           </div>
           <button
@@ -234,14 +238,7 @@ export function RuntimeBrowser() {
           })}
         </div>
 
-        <div className="p-4 border-t border-hairline flex items-center justify-between">
-          <button className="p-2 rounded-lg hover:bg-foreground/[0.05] text-muted-foreground transition-colors">
-            <LayoutGrid className="w-4 h-4" />
-          </button>
-          <button className="p-2 rounded-lg hover:bg-foreground/[0.05] text-muted-foreground transition-colors">
-            <Settings className="w-4 h-4" />
-          </button>
-        </div>
+
       </motion.aside>
 
       {/* ── Main Browser Area ───────────────── */}
@@ -253,6 +250,15 @@ export function RuntimeBrowser() {
           className="h-12 border-b border-hairline flex items-center gap-4 px-4 shrink-0 bg-window/60 backdrop-blur-md"
         >
           <div className="flex items-center gap-1">
+            <button
+              type="button"
+              onClick={() => setIsSidebarCollapsed((v) => !v)}
+              title="Toggle Sidebar"
+              aria-label="Toggle Sidebar"
+              className="p-2 rounded-lg hover:bg-foreground/[0.05] text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+            >
+              <PanelLeft className="w-4 h-4" />
+            </button>
             <button className="p-2 rounded-lg hover:bg-foreground/[0.05] text-muted-foreground/40 transition-colors">
               <ChevronLeft className="w-4 h-4" />
             </button>
@@ -334,7 +340,7 @@ export function RuntimeBrowser() {
                           margin: 0,
                           padding: 0,
                           display: "block",
-                          background: "#0a0a0b",
+                          background: "var(--background)",
                         }}
                         className={`transition-opacity duration-500 ${activeTab.isLoading ? "opacity-0" : "opacity-100"}`}
                         onLoad={onIframeLoad}
@@ -343,10 +349,10 @@ export function RuntimeBrowser() {
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope"
                       />
                     ) : (
-                      <div className="flex h-full w-full flex-col items-center justify-center bg-[#0d1016] px-6 text-center">
-                        <div className="mb-6 flex items-center gap-2.5 text-foreground/80">
-                          <Globe className="h-6 w-6 text-primary" />
-                          <span className="font-display text-2xl tracking-tight">Browser</span>
+                      <div className="flex h-full w-full flex-col items-center justify-center bg-background text-foreground px-6 text-center">
+                        <div className="mb-6 flex flex-col items-center gap-3">
+                          <img src="/icon.svg" alt="PRS" className="h-12 w-12 rounded-xl shadow-md" />
+                          <span className="font-display text-2xl tracking-tight">PRS Browser</span>
                         </div>
                         <form
                           onSubmit={(e) => {
@@ -354,14 +360,11 @@ export function RuntimeBrowser() {
                             const raw = urlInput.trim();
                             if (!raw) return;
                             const isUrl = raw.includes(".") && !raw.includes(" ");
-                            let target = isUrl
+                            const target = isUrl
                               ? raw.startsWith("http")
                                 ? raw
                                 : `https://${raw}`
-                              : `https://www.google.com/search?igu=1&q=${encodeURIComponent(raw)}`;
-                            if (target.includes("google.com") && !target.includes("igu=1")) {
-                              target += (target.includes("?") ? "&" : "?") + "igu=1";
-                            }
+                              : `https://www.bing.com/search?q=${encodeURIComponent(raw)}`;
                             setTabs((prev) =>
                               prev.map((t) =>
                                 t.id === activeTab.id
@@ -373,7 +376,7 @@ export function RuntimeBrowser() {
                           }}
                           className="w-full max-w-xl"
                         >
-                          <div className="flex items-center gap-3 rounded-full border border-hairline-strong bg-surface/80 px-5 py-3 shadow-lg focus-within:border-primary/60">
+                          <div className="flex items-center gap-3 rounded-full border border-hairline-strong bg-card px-5 py-3 shadow-md focus-within:border-primary/60">
                             <Search className="h-4 w-4 text-muted-foreground/60 shrink-0" />
                             <input
                               type="text"

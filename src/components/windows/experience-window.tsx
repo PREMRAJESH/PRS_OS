@@ -1,5 +1,7 @@
 'use client'
 
+import { useOSStore } from '@/store/os-store'
+
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Image as ImageIcon, ZoomIn, X, ArrowUpRight } from 'lucide-react'
@@ -118,13 +120,12 @@ export function ExperienceWindow() {
                 </span>
 
                 {role.artifact.kind === 'pdf' ? (
-                  <a
-                    href={role.artifact.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group relative flex flex-col justify-between w-full max-w-[168px] aspect-[4/3] rounded-md border border-hairline hover:border-hairline-strong bg-foreground/[0.02] p-3 transition-colors no-underline"
+                  <button
+                    type="button"
+                    onClick={() => useOSStore.getState().openPdf(role.artifact!.href || '', role.artifact!.label)}
+                    className="group relative flex flex-col justify-between w-full max-w-[168px] aspect-[4/3] rounded-md border border-hairline hover:border-hairline-strong bg-foreground/[0.02] p-3 transition-colors text-left cursor-pointer"
                   >
-                    <div className="flex items-start justify-between">
+                    <div className="flex items-start justify-between w-full">
                       <ImageIcon className="w-4 h-4 text-muted-foreground/35 group-hover:text-primary transition-colors" />
                       <ArrowUpRight className="w-3 h-3 text-muted-foreground/25 group-hover:text-primary transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                     </div>
@@ -136,7 +137,7 @@ export function ExperienceWindow() {
                         csrbox-offerletter.pdf
                       </p>
                     </div>
-                  </a>
+                  </button>
                 ) : (
                   <button
                     onClick={() => setIsLightboxOpen(true)}

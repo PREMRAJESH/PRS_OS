@@ -11,6 +11,7 @@ import { TimelineWindow } from '../windows/timeline-window'
 import { SettingsWindow } from '../windows/settings-window'
 import { GithubWorkspace } from '../github/github-workspace'
 import { AIAssistantWindow } from '../ai/ai-assistant-window'
+import { YouTubeWindow } from '../windows/youtube-window'
 import { AboutWindow } from '../windows/about-window'
 import { RuntimeBrowser } from '../runtime/runtime-browser'
 import { QuickLinksWindow } from '../windows/quick-links-window'
@@ -50,6 +51,8 @@ function WindowContent({ type, initialQuery }: { type: string; initialQuery?: st
       return <SettingsWindow />
     case 'ai-assistant':
       return <AIAssistantWindow initialQuery={initialQuery} />
+    case 'youtube':
+      return <YouTubeWindow />
     case 'about':
       return <AboutWindow />
     case 'runtime':

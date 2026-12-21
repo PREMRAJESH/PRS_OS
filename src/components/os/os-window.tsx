@@ -1,4 +1,4 @@
-﻿import { useRef, useState, useEffect, type ReactNode, useCallback } from 'react'
+import { useRef, useState, useEffect, type ReactNode, useCallback } from 'react'
 import { motion, useMotionValue, useSpring, useTransform, useVelocity } from 'framer-motion'
 import { useOSStore, type Window, type WindowType } from '@/store/os-store'
 import {
@@ -21,6 +21,7 @@ import {
   Briefcase,
   Award,
   Trophy,
+  Youtube,
 } from 'lucide-react'
 
 const WINDOW_ICONS: Record<WindowType, typeof FolderOpen> = {
@@ -39,6 +40,7 @@ const WINDOW_ICONS: Record<WindowType, typeof FolderOpen> = {
   experience: Briefcase,
   certifications: Award,
   'trophy-cabinet': Trophy,
+  youtube: Youtube,
 }
 
 /* â”€â”€â”€ Constants â”€â”€â”€ */

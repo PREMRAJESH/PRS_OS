@@ -8,6 +8,7 @@ export type WindowType =
   | 'timeline' 
   | 'settings'
   | 'ai-assistant'
+  | 'youtube'
   | 'about'
   | 'github'
   | 'runtime'
@@ -60,6 +61,8 @@ interface OSState {
   browserUrl: string | null
   browserTitle: string | null
   selectedBookId: string | null
+  pdfUrl: string | null
+  pdfTitle: string | null
   maxZIndex: number
   /** Real usable area where windows may live (measured from the desktop <main>) */
   workArea: WorkArea
@@ -78,6 +81,8 @@ interface OSState {
   clearBrowserUrl: () => void
   openBook: (bookId: string) => void
   clearSelectedBook: () => void
+  openPdf: (url: string, title?: string) => void
+  clearPdf: () => void
   updateWindowPosition: (id: string, position: { x: number; y: number }) => void
   updateWindowSize: (id: string, size: { width: number; height: number }) => void
   setDockRect: (id: string, rect: { x: number; y: number; width: number; height: number }) => void
@@ -94,6 +99,7 @@ const defaultSizes: Record<WindowType, { width: number; height: number }> = {
   timeline: { width: 1000, height: 688 },
   settings: { width: 725, height: 562 },
   'ai-assistant': { width: 600, height: 825 },
+  youtube: { width: 960, height: 640 },
   about: { width: 875, height: 625 },
   github: { width: 1312, height: 900 },
   runtime: { width: 1375, height: 950 },
@@ -112,9 +118,10 @@ const defaultTitles: Record<WindowType, string> = {
   timeline: 'Timeline',
   settings: 'Settings',
   'ai-assistant': 'AI assistant',
+  youtube: 'YouTube — @Merged_PRs',
   about: 'About Prem',
   github: 'GitHub',
-  runtime: 'Runtime',
+  runtime: 'PRS Browser',
   'quick-links': 'Contact',
   education: 'Education',
   experience: 'Experience',
@@ -188,6 +195,8 @@ export const useOSStore = create<OSState>((set, get) => ({
   browserUrl: null,
   browserTitle: null,
   selectedBookId: null,
+  pdfUrl: null,
+  pdfTitle: null,
   maxZIndex: 100,
   workArea: DEFAULT_WORKAREA,
 
@@ -442,6 +451,12 @@ export const useOSStore = create<OSState>((set, get) => ({
   },
   clearSelectedBook: () => {
     set({ selectedBookId: null })
+  },
+  openPdf: (url, title) => {
+    set({ pdfUrl: url, pdfTitle: title || 'Document' })
+  },
+  clearPdf: () => {
+    set({ pdfUrl: null, pdfTitle: null })
   },
 
   updateWindowPosition: (id, position) => {

@@ -21,7 +21,8 @@ const Page = forwardRef<HTMLDivElement, { children: React.ReactNode; pageNumber:
   ({ children, pageNumber }, ref) => (
     <div
       ref={ref}
-      className="relative h-full w-full overflow-hidden border border-hairline bg-card p-7 sm:p-10 text-foreground shadow-[inset_0_0_24px_rgba(0,0,0,0.08)] flex flex-col justify-between"
+      style={{ height: '100%' }}
+      className="relative h-full min-h-full w-full overflow-hidden border border-hairline bg-card p-7 sm:p-10 text-foreground shadow-[inset_0_0_24px_rgba(0,0,0,0.06)] flex flex-col justify-between"
     >
       <div className="flex-1 overflow-y-auto custom-scrollbar pr-1 text-[15.5px] leading-relaxed">
         {children}
@@ -119,6 +120,8 @@ export function PageFlipReader({
           minHeight={400}
           maxHeight={680}
           showCover={false}
+          maxShadowOpacity={0.22}
+          flippingTime={650}
           mobileScrollSupport={true}
           onFlip={(e: { data: number }) => setPageIndex(e.data)}
           className="shadow-[0_28px_70px_rgba(0,0,0,0.65)]"

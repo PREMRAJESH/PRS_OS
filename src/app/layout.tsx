@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import { Geist, Geist_Mono, Instrument_Serif } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { ThemeProvider } from '@/components/theme/theme-provider'
+import { PdfViewerModal } from '@/components/os/pdf-viewer-modal'
 import './globals.css'
 
 const geistSans = Geist({
@@ -77,6 +78,7 @@ export default function RootLayout({
         </a>
         <ThemeProvider>
           {children}
+          <PdfViewerModal />
         </ThemeProvider>
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
