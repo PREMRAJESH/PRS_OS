@@ -122,7 +122,7 @@ export function ExperienceWindow() {
                 {role.artifact.kind === 'pdf' ? (
                   <button
                     type="button"
-                    onClick={() => useOSStore.getState().openPdf(role.artifact!.href || '', role.artifact!.label)}
+                    onClick={() => useOSStore.getState().openPdf(role.artifact?.href ?? '', role.artifact?.label)}
                     className="group relative flex flex-col justify-between w-full max-w-[168px] aspect-[4/3] rounded-md border border-hairline hover:border-hairline-strong bg-foreground/[0.02] p-3 transition-colors text-left cursor-pointer"
                   >
                     <div className="flex items-start justify-between w-full">
